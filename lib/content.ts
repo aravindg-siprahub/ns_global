@@ -198,16 +198,12 @@ export const images = {
 
 export const findBy = <T extends { slug: string }>(list: T[], slug: string) => list.find((x) => x.slug === slug);
 
-/** Homepage video feature. Drop an MP4 in /public and set `src` (e.g. '/showreel.mp4'). */
+/** Homepage video feature. The MP4 lives in /public (promo.mp4). */
 export const video = {
   eyebrow: 'Leadership conversations',
   title: 'What it really takes to reinvent at scale.',
   poster: unsplash('photo-1556761175-5973dc0f32e7', 2000),
-  src: '',
-  speakers: [
-    { name: 'Maya Chen', role: 'Chief Executive Officer, NS Global Tech' },
-    { name: 'David Okoro', role: 'Chief Operating Officer, Strata Insurance' },
-  ],
+  src: '/promo.mp4',
 };
 
 /** Flexible training modes (from nsglobaltech.com) */

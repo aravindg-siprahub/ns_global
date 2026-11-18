@@ -34,15 +34,6 @@ export function VideoFeature() {
               <span className="ml-1 h-0 w-0 border-y-[11px] border-l-[17px] border-y-transparent border-l-white sm:border-y-[14px] sm:border-l-[22px] md:ml-1.5 md:border-y-[18px] md:border-l-[28px]" aria-hidden />
             </span>
           </span>
-          {/* Phones: speakers sit under the video. Tablet/desktop: overlaid on it. */}
-          <span className="mt-5 flex flex-col gap-4 sm:flex-row sm:justify-between md:absolute md:bottom-10 md:left-10 md:right-10 md:mt-0 md:items-end">
-            {video.speakers.map((sp) => (
-              <span key={sp.name} className="block">
-                <span className="block font-display text-xl font-black text-fg md:text-4xl md:text-white">{sp.name}</span>
-                <span className="mt-1 block border-t-2 border-accent pt-1 text-sm text-muted md:text-white/85">{sp.role}</span>
-              </span>
-            ))}
-          </span>
         </button>
       </div>
 
