@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { company } from '@/lib/content';
 import { FooterNews } from './FooterNews';
@@ -21,9 +22,15 @@ export function Footer() {
 
         <div className="mt-20 md:mt-32">
           <p className="font-display text-lg font-black uppercase tracking-wide md:text-2xl">Launch your career with</p>
-          <p className="mt-1 pl-[8%] font-display text-[clamp(2.75rem,7vw,5.5rem)] font-extrabold lowercase leading-none tracking-[-0.03em] md:pl-28">
-            ns<span className="text-accent">/</span>global
-          </p>
+          <div className="mt-4">
+            <Image
+              src="/brand-logo.png"
+              alt="NS Global Tech"
+              width={1006}
+              height={792}
+              className="h-24 w-auto rounded-xl object-contain md:h-32"
+            />
+          </div>
         </div>
 
         <nav aria-label="Footer" className="mt-14">

@@ -11,6 +11,7 @@ export const contentType = 'image/png';
 export const alt = 'NS Global Tech course';
 
 // Static references so the bundler ships each logo with this route
+const brandLogoFile = new URL('../../../public/logo.png', import.meta.url);
 const logoFiles: Record<string, URL> = {
   '/logos/snowflake.svg': new URL('../../../public/logos/snowflake.svg', import.meta.url),
   '/logos/informatica.svg': new URL('../../../public/logos/informatica.svg', import.meta.url),
@@ -24,8 +25,15 @@ const logoFiles: Record<string, URL> = {
 
 export default async function CourseOgImage({ params }: { params: { slug: string } }) {
   const s = findBy(services, params.slug) ?? services[0];
-  const svg = await fetch(logoFiles[s.logo]).then((r) => r.text());
+  const [svg, brandBuf] = await Promise.all([
+    fetch(logoFiles[s.logo]).then((r) => r.text()),
+    fetch(brandLogoFile).then((r) => r.arrayBuffer()),
+  ]);
   const logoSrc = `data:image/svg+xml;base64,${btoa(svg)}`;
+  const brandBytes = new Uint8Array(brandBuf);
+  let brandBinary = '';
+  for (let i = 0; i < brandBytes.length; i++) brandBinary += String.fromCharCode(brandBytes[i]);
+  const brandLogoSrc = `data:image/png;base64,${btoa(brandBinary)}`;
 
   return new ImageResponse(
     (
@@ -39,11 +47,8 @@ export default async function CourseOgImage({ params }: { params: { slug: string
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 28, fontWeight: 600 }}>
-            <svg width="48" height="48" viewBox="0 0 40 40">
-              <rect width="40" height="40" rx="9" fill="#ffffff" fillOpacity="0.08" />
-              <path d="M8 28V14h4.4v2.1c1.2-1.6 3-2.5 5.1-2.5 3.7 0 5.7 2.4 5.7 6.3V28h-4.5v-7.3c0-2-.9-3-2.6-3-1.9 0-3.2 1.3-3.2 3.6V28Z" fill="#fff" />
-              <polygon points="25,31 28.8,31 35,9 31.2,9" fill="#9114FF" />
-            </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={brandLogoSrc} width={48} height={48} alt="" style={{ borderRadius: 10 }} />
             {company.name}
           </div>
           <div style={{ display: 'flex', fontSize: 22, padding: '10px 18px', border: '2px solid rgba(255,255,255,0.35)' }}>{s.level}</div>
